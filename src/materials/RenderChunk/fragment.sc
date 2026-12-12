@@ -40,6 +40,12 @@ void main() {
   #endif
 
   diffuse.rgb *= color.rgb;
+
+  #ifdef NL_SIDE_SHADOW
+    float sideshadow = 1.0 - smoothstep(0.62, 0.64, v_color1.g);
+    diffuse.rgb *= 1.0 - NL_SIDE_SHADOW*sideshadow;
+  #endif
+
   diffuse.rgb += glow;
 
   if (v_extra.b > 0.9) {

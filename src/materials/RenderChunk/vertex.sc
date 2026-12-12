@@ -166,6 +166,12 @@ void main() {
 
   color.rgb *= light;
 
+  #ifdef NL_SUN_GLOW_BLOCKS
+    if (!(env.nether || env.end || env.underwater)) {
+      color.rgb = nlBlockSunGlow(color.rgb, env, viewDir, uv1.y, relativeDist);
+    }
+  #endif
+
   #if defined(NL_GLOW_SHIMMER) && !(defined(RENDER_AS_BILLBOARDS) || defined(SEASONS))
     float shimmer = nlGlowShimmer(cPos, t);
   #else

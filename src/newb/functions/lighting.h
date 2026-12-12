@@ -245,8 +245,8 @@ vec4 nlEntityEdgeHighlightPreprocess(vec2 texcoord) {
 vec4 nlLavaNoise(vec3 gPos, float t) {
   float n = movingNoise2D(gPos.xz + gPos.yy, NL_LAVA_NOISE_SPEED*t, 0.9);
   n *= n;
-  vec3 base = vec3(1.5, 0.8, 0.1)*(0.75 + 0.25*smoothstep(-0.1, 0.5, n));
-  return vec4(mix(base, vec3(2.6, 2.0, 0.9), n*n), n);
+  vec3 base = vec3(2.6, 1.4, 0.2)*(0.8 + 0.2*smoothstep(-0.1, 0.5, n));
+  return vec4(mix(base, vec3(4.5, 3.4, 1.6), n*n), n);
 }
 
 #endif

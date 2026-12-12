@@ -77,42 +77,72 @@ nl_skycolor nlSkyColors(nl_environment env) {
 }
 
 
+vec3 applySunGlow(vec3 rd, vec3 sunDir, vec3 skyColor, vec3 glowColor, float sunsetFactor, float rainFactor) {
+  float hl = length(rd.xz);
+  float sunHz = length(sunDir.xz);
+  vec2 sunDirNormXZ = sunHz > 1e-4 ? sunDir.xz / sunHz : vec2(1.0, 0.0);
+  float az = hl > 1e-4 ? dot(rd.xz / hl, sunDirNormXZ) : 0.0;
+  float sunAmt = max(dot(rd, sunDir), 0.0);
+  float sAmt = max(sunAmt, 1e-4);
+  float s2 = sAmt * sAmt;
+  float s4 = s2 * s2;
+  float s16 = s4 * s4;
+  float s64 = s16 * s16 * s16 * s16;
+  float azPos = max(az * 0.5 + 0.5, 1e-4);
+  float band = exp(-abs(rd.y) * 6.0) * pow(azPos, 1.5) * sunsetFactor * (1.0 - rainFactor);
+  float glowWeight = band * 0.40 + s4 * 0.18 + s16 * 0.32 + s64 * 0.45;
+  float horFade = smoothstep(-0.20, 0.05, rd.y);
+  float finalGlow = glowWeight * horFade;
+  return skyColor * (1.0 - clamp(glowWeight * 0.70, 0.0, 0.50) * horFade) + glowColor * finalGlow;
+}
+
+vec3 nlBlockSunGlow(vec3 col, nl_environment env, vec3 viewDir, float skyLight, float relativeDist) {
+  float nightFactor = step(env.dayFactor, 0.0);
+  float dawnFactor = 1.0-env.dayFactor*env.dayFactor;
+  float sunsetFactor = dawnFactor*dawnFactor;
+  sunsetFactor *= mix(1.0, sunsetFactor*sunsetFactor, nightFactor);
+  vec3 glowCol = mix(NL_SUN_GLOW_COL, NL_SUN_GLOW_DAWN_COL, sunsetFactor)*(NL_SUN_GLOW*NL_SUN_GLOW_BLOCKS);
+  viewDir.y = -viewDir.y;
+  float amount = skyLight*skyLight*(0.3 + 0.7*smoothstep(0.0, 0.25, relativeDist));
+  return mix(col, applySunGlow(viewDir, env.sunDir, col, glowCol, sunsetFactor, env.rainFactor), amount);
+}
+
 vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bool isSkyPlane) {
   float avy = abs(viewDir.y);
   float mask = 0.5 + (0.5*viewDir.y/(0.4 + avy));
 
   vec2 g = clamp(0.5 - 0.5*vec2(dot(env.sunDir, viewDir), dot(env.moonDir, viewDir)), 0.0, 1.0);
-  vec2 g1 = 1.0-mix(sqrt(g), g, env.rainFactor);
-  vec2 g2 = g1*g1;
-  vec2 g4 = g2*g2;
-  vec2 g8 = g4*g4;
-  float mg8 = (g8.x+g8.y)*mask*(1.0-0.9*env.rainFactor);
+  float g1x = 1.0-mix(sqrt(g.x), g.x, env.rainFactor);
+  float g2x = g1x*g1x;
 
   float vh = 1.0 - viewDir.y*viewDir.y;
   float vh2 = vh*vh;
   vh2 = mix(vh2, mix(1.0, vh2*vh2, NL_SKY_VOID_FACTOR), step(viewDir.y, 0.0));
-  vh2 = mix(vh2, 1.0, mg8);
   float vh4 = vh2*vh2;
 
   float gradient1 = vh4*vh4;
   float gradient2 = 0.8*gradient1 + 0.2*vh2;
   gradient1 *= gradient1;
-  gradient1 = mix(gradient1*gradient1, 1.0, mg8);
-  gradient2 = mix(gradient2, 1.0, mg8);
+  gradient1 = gradient1*gradient1;
 
   float dawnFactor = 1.0-env.dayFactor*env.dayFactor;
-  float df = mix(1.0, g2.x, dawnFactor*dawnFactor);
+  float df = mix(1.0, g2x, dawnFactor*dawnFactor);
   vec3 sky = mix(skyCol.horizon, skyCol.horizonEdge, gradient1*df*df);
   sky = mix(skyCol.zenith, sky, gradient2*df);
 
   sky *= 0.5+0.5*gradient2;
-  sky *= (1.0 + (2.0*mg8 + 7.0*mg8*mg8)*mask)*mix(1.0, mask, NL_SKY_VOID_DARKNESS);
+  sky *= mix(1.0, mask, NL_SKY_VOID_DARKNESS);
 
-  if (!isSkyPlane) {
-    float source = max(0.0, (mg8-0.22)/0.78);
-    source *= source;
-    source *= source;
-    sky *= 1.0 + 15.0*source*(1.0-env.rainFactor);
+  if (!env.underwater) {
+    float nightFactor = step(env.dayFactor, 0.0);
+    float sunsetFactor = dawnFactor*dawnFactor;
+    sunsetFactor *= mix(1.0, sunsetFactor*sunsetFactor, nightFactor);
+    float glowScale = NL_SUN_GLOW*(isSkyPlane ? 1.0 : NL_SUN_GLOW_TERRAIN);
+    vec3 sunGlowCol = mix(NL_SUN_GLOW_COL, NL_SUN_GLOW_DAWN_COL, sunsetFactor)*glowScale;
+    sky = applySunGlow(viewDir, env.sunDir, sky, sunGlowCol, sunsetFactor, env.rainFactor);
+    if (env.moonDir.y > -0.2) {
+      sky = applySunGlow(viewDir, env.moonDir, sky, NL_MOON_GLOW_COL*glowScale, 0.0, env.rainFactor);
+    }
   }
 
   #ifdef NL_RAINBOW
@@ -129,7 +159,7 @@ vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bo
 }
 
 vec3 renderEndSky(vec3 horizonCol, vec3 zenithCol, vec3 viewDir, float t) {
-  t *= 0.1;
+  t *= 0.6;
   float a = atan2(viewDir.x, viewDir.z);
   float up = clamp(viewDir.y, 0.0, 1.0);
 
@@ -138,6 +168,7 @@ vec3 renderEndSky(vec3 horizonCol, vec3 zenithCol, vec3 viewDir, float t) {
   float b3 = 0.5 + 0.5*sin(41.0*a + 0.5*t + 5.0*b2);
   float beams = b1*(0.5*b2 + 0.5*b3);
   beams *= beams;
+  beams *= 0.75 + 0.25*sin(1.3*t + 4.0*a);
 
   float fade = smoothstep(0.95, 0.1, up)*smoothstep(-0.4, 0.05, viewDir.y);
   float grad = (1.0-up)*(1.0-up);

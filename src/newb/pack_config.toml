@@ -1,5 +1,5 @@
 name = "newb clarity"
-version = [0, 0, 2]
+version = [0, 0, 3]
 min_supported_mc_version = [1, 26, 60]
 description = '''
 §c%w
@@ -14,11 +14,11 @@ materials = ["Actor", "ActorGlint", "ActorMultiTexture", "Clouds", "EndSky", "It
 
 [info] 
 copyright = '''
-Copyright © 2026 %a, and "Newb Shader" Contributors
+copyright © 2026 %a, and "Newb Shader" contributors
 
-This compiled "Newb Shader" resource pack (source code: https://github.com/devendrn/newb-x-mcbe under MIT License) is licensed under CC BY-ND 4.0 (https://creativecommons.org/licenses/by-nd/4.0/). Redistribute only unmodified copies with proper attribution to "Newb Shader" and variant creators (if any). Do not distribute derivatives.
+this compiled "Newb Shader" resource pack (source code: https://github.com/devendrn/newb-x-mcbe under mit License) is licensed under CC BY-ND 4.0 (https://creativecommons.org/licenses/by-nd/4.0/). redistribute only unmodified copies with proper attribution to "Newb Shader" and variant creators (if any). do not distribute derivatives.
 
-You can compile the shader from source and distribute the result under your own terms (compatible with the MIT License).
+you can compile the shader from source and distribute the result under your own terms (compatible with the mit License).
 
 Contact (Discord Server): https://discord.gg/newb-community-844591537430069279
 ''' # %a = authors
@@ -38,7 +38,7 @@ lite (no wave, no fog)
 define = "VOLUMETRIC_FOG"
 materials = ["RenderChunk", "Actor", "ActorGlint", "ActorMultiTexture"]
 description = '''
-volumetric fog
+high
 '''
 
 [[subpack]]
