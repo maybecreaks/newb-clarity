@@ -41,6 +41,12 @@ vec4 nlWater(
 
   vec3 waterRefl = nlRenderSky(skycol, env, viewDir, t, false);
 
+  #ifdef NL_SUN_GLOW_WATER
+    if (!(env.nether || env.end || env.underwater)) {
+      waterRefl = nlSurfaceSunGlow(waterRefl, env, viewDir, lit.y*lit.y, NL_SUN_GLOW_WATER);
+    }
+  #endif
+
   #if defined(NL_CLOUD_AURORA_REFLECTION)
     if (viewDir.y < 0.0) {
       vec4 cloudRefl = nlCloudAuroraReflection(skycol, env, viewDir, wPos, CAMERA_POS, t);

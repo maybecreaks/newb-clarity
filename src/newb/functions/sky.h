@@ -96,14 +96,13 @@ vec3 applySunGlow(vec3 rd, vec3 sunDir, vec3 skyColor, vec3 glowColor, float sun
   return skyColor * (1.0 - clamp(glowWeight * 0.70, 0.0, 0.50) * horFade) + glowColor * finalGlow;
 }
 
-vec3 nlBlockSunGlow(vec3 col, nl_environment env, vec3 viewDir, float skyLight, float relativeDist) {
+vec3 nlSurfaceSunGlow(vec3 col, nl_environment env, vec3 viewDir, float amount, float strength) {
   float nightFactor = step(env.dayFactor, 0.0);
   float dawnFactor = 1.0-env.dayFactor*env.dayFactor;
   float sunsetFactor = dawnFactor*dawnFactor;
   sunsetFactor *= mix(1.0, sunsetFactor*sunsetFactor, nightFactor);
-  vec3 glowCol = mix(NL_SUN_GLOW_COL, NL_SUN_GLOW_DAWN_COL, sunsetFactor)*(NL_SUN_GLOW*NL_SUN_GLOW_BLOCKS);
+  vec3 glowCol = mix(NL_SUN_GLOW_COL, NL_SUN_GLOW_DAWN_COL, sunsetFactor)*(NL_SUN_GLOW*strength);
   viewDir.y = -viewDir.y;
-  float amount = skyLight*skyLight*(0.3 + 0.7*smoothstep(0.0, 0.25, relativeDist));
   return mix(col, applySunGlow(viewDir, env.sunDir, col, glowCol, sunsetFactor, env.rainFactor), amount);
 }
 

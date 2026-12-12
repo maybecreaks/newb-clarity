@@ -50,6 +50,12 @@ vec4 nlRefl(
         viewDir.y = -viewDir.y;
         wetRefl.rgb = nlRenderSky(skycol, env, viewDir, t, false);
 
+        #ifdef NL_SUN_GLOW_WATER
+          if (!(env.nether || env.end || env.underwater)) {
+            wetRefl.rgb = nlSurfaceSunGlow(wetRefl.rgb, env, viewDir, lit.y*lit.y, NL_SUN_GLOW_WATER);
+          }
+        #endif
+
         #ifdef NL_CLOUD_AURORA_REFLECTION
           vec4 cloudRefl = nlCloudAuroraReflection(skycol, env, viewDir, wPos, CAMERA_POS, t);
           wetRefl.rgb = mix(wetRefl.rgb, cloudRefl.rgb, cloudRefl.a);

@@ -168,7 +168,7 @@ void main() {
 
   #ifdef NL_SUN_GLOW_BLOCKS
     if (!(env.nether || env.end || env.underwater)) {
-      color.rgb = nlBlockSunGlow(color.rgb, env, viewDir, uv1.y, relativeDist);
+      color.rgb = nlSurfaceSunGlow(color.rgb, env, viewDir, uv1.y*uv1.y*(0.3 + 0.7*smoothstep(0.0, 0.25, relativeDist)), NL_SUN_GLOW_BLOCKS);
     }
   #endif
 

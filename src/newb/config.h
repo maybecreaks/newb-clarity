@@ -71,13 +71,9 @@
 #define NL_RAIN_MIST_OPACITY 0.12 // [toggle] 0.04 very subtle ~ 0.5 thick rain mist blow
 #define NL_CLOUDY_FOG 0.1         // [toggle] 0.0 subtle - 0.8 dense fog clouds
 
-/* Volumetric height fog (only in the VOLUMETRIC_FOG subpack) */
-#define NL_VFOG_DENSITY 0.0035 // 0.001 thin ~ 0.03 thick
-#define NL_VFOG_FALLOFF 0.05  // 0.01 tall fog ~ 0.2 hugs the ground
-#define NL_VFOG_BASE 63.0     // height where the fog is thickest (63 is sea level)
 
 /* Sky */
-#define NL_SKY_VOID_FACTOR     0.5
+#define NL_SKY_VOID_FACTOR     0.4
 #define NL_SKY_VOID_DARKNESS   0.3
 #define NL_SKY_RAIN_MIX_FACTOR 0.9
 
@@ -211,6 +207,8 @@
 /* Sun/Moon */
 #define NL_SUN_GLOW 0.6              // 0.0 no glow ~ 2.0 strong glow around the sun
 #define NL_SUN_GLOW_BLOCKS 1.0       // [toggle] 0.0 none ~ 3.0 strong sun glow on blocks when facing the sun
+#define NL_SUN_GLOW_ENTITIES 1.0     // [toggle] 0.0 none ~ 3.0 strong sun glow on entities and held items
+#define NL_SUN_GLOW_WATER 0.8        // [toggle] 0.0 none ~ 3.0 extra sun glow in water and wet ground reflections
 #define NL_SUN_GLOW_TERRAIN 1.3      // 0.0 no glow on distant terrain ~ 3.0 strong glow
 #define NL_SUN_GLOW_COL vec3(3.0,2.4,1.6)
 #define NL_SUN_GLOW_DAWN_COL vec3(4.0,1.5,0.5)
@@ -233,7 +231,7 @@
 #define NL_GROUND_RAIN_PUDDLES 0.7 // 0.0 no puddles ~ 1.0 puddles
 
 /* Entity (Actor, ItemInHand) */
-#define NL_ENTITY_BRIGHTNESS     0.65 // 0.1 dark ~ 1.6 bright
+#define NL_ENTITY_BRIGHTNESS     0.80 // 0.1 dark ~ 1.6 bright
 //#define NL_ENTITY_EDGE_HIGHLIGHT 0.41 // [toggle] 0.0 no highlight ~ 1.6 bright highlight
 
 /* Weather particles */
@@ -262,6 +260,8 @@
   #define NO_WAVE
   #define NO_FOG
   #undef NL_SUN_GLOW_BLOCKS
+  #undef NL_SUN_GLOW_ENTITIES
+  #undef NL_SUN_GLOW_WATER
   #undef NL_GLOW_SHIMMER
   #undef NL_LAVA_NOISE
   #undef NL_WEATHER_SPECK
@@ -275,6 +275,12 @@
 #endif
 
 #ifdef VOLUMETRIC_FOG
+#define NL_ENTITY_EDGE_HIGHLIGHT 0.80  
+
+  /* Volumetric height fog (only in the VOLUMETRIC_FOG subpack) */
+  #define NL_VFOG_DENSITY 0.0035 // 0.001 thin ~ 0.03 thick
+  #define NL_VFOG_FALLOFF 0.05  // 0.01 tall fog ~ 0.2 hugs the ground
+  #define NL_VFOG_BASE 63.0     // height where the fog is thickest (63 is sea level)
   #define NL_VOLUMETRIC_FOG
   #undef NL_GROUND_REFL
   #define NL_GROUND_REFL 0.65

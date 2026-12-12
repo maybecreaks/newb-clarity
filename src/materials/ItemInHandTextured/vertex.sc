@@ -54,6 +54,12 @@ void main() {
 
     vec3 light = nlEntityLighting(skycol, env, a_position, a_normal, wpos.xyz, World, TileLightColor, OverlayColor, skycol.horizonEdge, ViewPositionAndTime.w, TimeOfDay.x, RenderDistance.x, CameraPosition.xyz);
 
+    #ifdef NL_SUN_GLOW_ENTITIES
+      if (!(env.nether || env.end || env.underwater)) {
+        light = nlSurfaceSunGlow(light, env, viewDir, TileLightColor.b*TileLightColor.b*(0.3 + 0.7*smoothstep(0.0, 0.25, relativeDist)), NL_SUN_GLOW_ENTITIES);
+      }
+    #endif
+
     v_texcoord0 = uv0;
     v_color0 = a_color0;
     v_fog = fogColor;

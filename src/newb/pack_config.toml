@@ -1,9 +1,9 @@
 name = "newb clarity"
-version = [0, 0, 3]
+version = [0, 0, 4]
 min_supported_mc_version = [1, 26, 60]
 description = '''
 §c%w
-§7- a simple, yet so clean shader.
+§7- simple, yet so clean.
 %v
 §3https://newb-shader.devendrn.com/
 ''' # %w = patch warning, %v = version
@@ -20,7 +20,7 @@ this compiled "Newb Shader" resource pack (source code: https://github.com/deven
 
 you can compile the shader from source and distribute the result under your own terms (compatible with the mit License).
 
-Contact (Discord Server): https://discord.gg/newb-community-844591537430069279
+contact (discord server): https://discord.gg/newb-community-844591537430069279
 ''' # %a = authors
 credits = '''
 '''
@@ -31,14 +31,14 @@ credits = '''
 define = "LITE"
 materials = ["Sky", "RenderChunk", "Actor", "ActorGlint", "ActorMultiTexture", "EndSky", "Clouds", "SunMoon", "Weather", "ItemInHandTextured", "ItemInHandColor", "ItemInHandColorGlint", "Stars"]
 description = '''
-lite (no wave, no fog)
+lite
 '''
 
 [[subpack]]
 define = "VOLUMETRIC_FOG"
 materials = ["RenderChunk", "Actor", "ActorGlint", "ActorMultiTexture"]
 description = '''
-high
+extreme
 '''
 
 [[subpack]]
