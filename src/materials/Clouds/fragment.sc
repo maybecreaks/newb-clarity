@@ -35,6 +35,20 @@ void main() {
       #endif
 
       color.a *= v_color0.a;
+    #elif NL_CLOUD_TYPE == 4
+      vDir.xz *= 0.3 + v_color0.w;
+
+      vec2 p = (vDir.xz)/(0.015 + 0.035*abs(vDir.y));
+      p += 0.035*CameraPosition.xz;
+
+      color = renderCloudsVibrant(p, v_color2.w, v_color1.w, v_color2.rgb, NL_CLOUD4_SCALE, NL_CLOUD4_SPEED, NL_CLOUD4_DENSITY);
+
+      #ifdef NL_AURORA
+        p.xy *= 34.7;
+        color += renderAurora(p.xyy, v_color2.w, v_color1.w, v_dayFactor)*(1.0-0.95*color.a);
+      #endif
+
+      color.a *= smoothstep(0.0, 0.7, vDir.y);
     #else
       vDir.xz *= 0.3 + v_color0.w; // height parallax
 

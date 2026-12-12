@@ -38,26 +38,31 @@
 
 /* Lighting */
 #define NL_SUNLIGHT_INTENSITY   3.3  // 1.0 weak ~ 5.0 bright
-#define NL_TORCHLIGHT_INTENSITY 1.0  // 0.5 weak ~ 3.0 bright
+#define NL_TORCHLIGHT_INTENSITY 1.4  // 0.5 weak ~ 3.0 bright
 #define NL_SHADOW_INTENSITY     0.7  // 0.0 no shadow ~ 1.0 strong shadow
 #define NL_MIN_LIGHTING_BOOST   1.5  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
+#define NL_DAY_AMBIENT          4.6  // 1.0 dim ~ 8.0 bright sky light in shadows at day
+#define NL_DAWN_AMBIENT         2.8  // 1.0 dim ~ 6.0 bright sky light in shadows at sunrise/sunset
+#define NL_NIGHT_AMBIENT        0.6  // 0.1 very dark ~ 2.0 bright sky light at night
+#define NL_AMBIENT_SATURATION   0.85 // 0.0 white shadows ~ 1.0 shadows fully take the sky color
+#define NL_TORCH_SATURATION     1.3  // 1.0 normal ~ 2.0 very saturated torch light
 //#define NL_BLINKING_TORCH  // [toggle] flickering light
 #define NL_CLOUD_SHADOW      // [toggle] cloud shadow (simple clouds only)
 
 /* Ambient light for nether/end */
-#define NL_NETHER_AMBIENT vec3(3.0,2.16,1.89)
-#define NL_END_AMBIENT    vec3(1.98,1.25,2.3)
+#define NL_NETHER_AMBIENT vec3(3.3,1.49,0.1)
+#define NL_END_AMBIENT    vec3(2.05,0.4,3.3)
 
 /* Sun/moon light color */
-#define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.4,0.1)
-#define NL_NOON_SUNLIGHT_COL   vec3(1.0,0.75,0.57)
-#define NL_NIGHT_MOONLIGHT_COL vec3(0.01,0.03,0.2)
+#define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.36,0.1)
+#define NL_NOON_SUNLIGHT_COL   vec3(1.0,0.88,0.72)
+#define NL_NIGHT_MOONLIGHT_COL vec3(0.03,0.04,0.3)
 
 /* Torch colors */
-#define NL_OVERWORLD_TORCH_COL  vec3(1.0,0.52,0.18)
-#define NL_UNDERWATER_TORCH_COL vec3(1.0,0.52,0.18)
-#define NL_NETHER_TORCH_COL     vec3(1.0,0.52,0.18)
-#define NL_END_TORCH_COL        vec3(1.0,0.52,0.18)
+#define NL_OVERWORLD_TORCH_COL  vec3(1.0,0.5,0.1)
+#define NL_UNDERWATER_TORCH_COL vec3(1.0,0.5,0.1)
+#define NL_NETHER_TORCH_COL     vec3(1.0,0.45,0.05)
+#define NL_END_TORCH_COL        vec3(1.0,0.5,0.1)
 
 /* Fog */
 #define NL_FOG 1.0                // [toggle] 0.1 subtle ~ 1.0 blend with sky completely
@@ -65,26 +70,33 @@
 #define NL_RAIN_MIST_OPACITY 0.12 // [toggle] 0.04 very subtle ~ 0.5 thick rain mist blow
 #define NL_CLOUDY_FOG 0.1         // [toggle] 0.0 subtle - 0.8 dense fog clouds
 
+/* Volumetric height fog (only in the VOLUMETRIC_FOG subpack) */
+#define NL_VFOG_DENSITY 0.0035 // 0.001 thin ~ 0.03 thick
+#define NL_VFOG_FALLOFF 0.05  // 0.01 tall fog ~ 0.2 hugs the ground
+#define NL_VFOG_BASE 63.0     // height where the fog is thickest (63 is sea level)
+
 /* Sky */
 #define NL_SKY_VOID_FACTOR     0.5
 #define NL_SKY_VOID_DARKNESS   0.3
 #define NL_SKY_RAIN_MIX_FACTOR 0.9
 
 /* Sky colors - zenith=top, horizon=bottom */
-#define NL_DAWN_ZENITH_COL   vec3(0.1,0.4,0.7)
-#define NL_DAWN_HORIZON_COL  vec3(3.0,0.4,0.4)
-#define NL_DAWN_EDGE_COL     vec3(2.0,0.8,0.8)
-#define NL_DAY_ZENITH_COL    vec3(0.3,0.9,2.0)
-#define NL_DAY_HORIZON_COL   vec3(1.0,1.6,1.8)
-#define NL_DAY_EDGE_COL      vec3(1.44,1.56,1.62)
-#define NL_NIGHT_ZENITH_COL  vec3(0.008,0.048,0.08)
-#define NL_NIGHT_HORIZON_COL vec3(0.02,0.06,0.1)
-#define NL_NIGHT_EDGE_COL    vec3(0.04,0.08,0.1)
+#define NL_DAWN_ZENITH_COL   vec3(8.325,1.459,0.215)
+#define NL_DAWN_HORIZON_COL  vec3(4.687,0.05,0.083)
+#define NL_DAWN_EDGE_COL     vec3(4.687,0.05,0.083)
+#define NL_DAY_ZENITH_COL    vec3(0.006,3.282,7.796)
+#define NL_DAY_HORIZON_COL   vec3(0.003,0.616,4.39)
+#define NL_DAY_EDGE_COL      vec3(0.003,0.616,4.39)
+#define NL_NIGHT_ZENITH_COL  vec3(0.0,0.105,5.45)
+#define NL_NIGHT_HORIZON_COL vec3(0.036,0.0,0.736)
+#define NL_NIGHT_EDGE_COL    vec3(0.036,0.0,0.736)
 #define NL_RAIN_ZENITH_COL   vec3(0.47,0.51,0.56)
 #define NL_RAIN_HORIZON_COL  vec3(0.6,0.6,0.6)
 
-#define NL_END_ZENITH_COL    vec3(0.08,0.001,0.1)
-#define NL_END_HORIZON_COL   vec3(0.6,0.02,0.6)
+#define NL_END_ZENITH_COL    vec3(0.103,0.03,0.278)
+#define NL_END_HORIZON_COL   vec3(0.596,0.278,1.459)
+#define NL_END_BEAM_COL      vec3(0.934,0.434,2.073)
+#define NL_END_BEAM          1.6 // 0.5 faint ~ 4.0 blinding light beams in the end sky
 
 
 /* Rainbow */
@@ -93,7 +105,7 @@
 #define NL_RAINBOW_RAIN  0.4 // 0.3 subtle ~ 1.0 bright during rain weather
 
 /* Ore glow intensity */
-#define NL_GLOW_TEX 2.3           // 0.4 weak ~ 8.0 bright
+#define NL_GLOW_TEX 3.0           // 0.4 weak ~ 8.0 bright
 #define NL_GLOW_SHIMMER 0.8       // [toggle] 0.1 subtle ~ 1.0 100% shimmer
 #define NL_GLOW_SHIMMER_SPEED 0.9 // 0.5 slow - 2.0 fast
 //#define NL_GLOW_LEAK 0.6        // [toggle] 0.08 subtle ~ 1.0 100% brightness of NL_GLOW_TEX
@@ -121,8 +133,18 @@
 #define NL_UNDERWATER_STREAKS 1.0            // [toggle] 0.8 subtle - 2.0 bright streaks from top
 #define NL_UNDERWATER_TINT vec3(0.9,1.0,0.9) // fog tint color when underwater
 
+/* Cloud colors */
+#define NL_CLOUD_DAY_COL   vec3(1.928,3.682,3.984)
+#define NL_CLOUD_DAWN_COL  vec3(3.984,2.165,1.152)
+#define NL_CLOUD_NIGHT_COL vec3(0.577,0.72,1.459)
+
 /* Cloud type */
-#define NL_CLOUD_TYPE 1 // 0:vanilla, 1:soft, 2:rounded, 3:realistic
+#define NL_CLOUD_TYPE 4 // 0:vanilla, 1:soft, 2:rounded, 3:realistic, 4:vibrant
+
+/* Vibrant cloud settings */
+#define NL_CLOUD4_SCALE vec2(0.05, 0.05) // 0.01 huge ~ 0.2 tiny
+#define NL_CLOUD4_SPEED 0.03             // 0.0 static ~ 0.3 fast moving
+#define NL_CLOUD4_DENSITY 0.5            // 0.1 few clouds ~ 0.9 overcast
 
 /* Vanilla cloud settings - make sure to remove clouds.png when using this */
 #define NL_CLOUD0_THICKNESS 2.1      // 0.5 slim ~ 8.0 fat
@@ -231,6 +253,7 @@
 
 #ifdef LITE
   #define NO_WAVE
+  #define NO_FOG
   #undef NL_GLOW_SHIMMER
   #undef NL_LAVA_NOISE
   #undef NL_WEATHER_SPECK
@@ -242,9 +265,8 @@
   #undef NL_ENTITY_EDGE_HIGHLIGHT
 #endif
 
-#ifdef NO_WAVE_NO_FOG
-  #define NO_WAVE
-  #define NO_FOG
+#ifdef VOLUMETRIC_FOG
+  #define NL_VOLUMETRIC_FOG
 #endif
 
 #ifdef NO_FOG
@@ -257,28 +279,6 @@
   #undef NL_UNDERWATER_WAVE
   #undef NL_WATER_WAVE
   #undef NL_RAIN_MIST_OPACITY
-#endif
-
-#ifdef CHUNK_ANIM
-  #define NL_CHUNK_LOAD_ANIM 100.0
-#endif
-
-#ifdef ROUNDED_CLOUDS
-  #undef NL_CLOUD_TYPE
-  #define NL_CLOUD_TYPE 2
-  #undef NL_CLOUD_SHADOW // TODO: Cloud shadow for rounded, realistic clouds
-#endif
-
-#ifdef BOX_CLOUDS
-  #undef NL_CLOUD_TYPE
-  #define NL_CLOUD_TYPE 0
-  #undef NL_CLOUD_SHADOW
-#endif
-
-#ifdef REALISTIC_CLOUDS
-  #undef NL_CLOUD_TYPE
-  #define NL_CLOUD_TYPE 3
-  #undef NL_CLOUD_SHADOW
 #endif
 
 #endif

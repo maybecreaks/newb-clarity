@@ -131,24 +131,19 @@ vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bo
 vec3 renderEndSky(vec3 horizonCol, vec3 zenithCol, vec3 viewDir, float t) {
   t *= 0.1;
   float a = atan2(viewDir.x, viewDir.z);
+  float up = clamp(viewDir.y, 0.0, 1.0);
 
-  float n1 = 0.5 + 0.5*sin(3.0*a + t + 10.0*viewDir.x*viewDir.y);
-  float n2 = 0.5 + 0.5*sin(5.0*a + 0.5*t + 5.0*n1 + 0.1*sin(40.0*a -4.0*t));
+  float b1 = 0.5 + 0.5*sin(6.0*a + t + 2.0*sin(2.0*a - 0.6*t));
+  float b2 = 0.5 + 0.5*sin(17.0*a - 0.8*t + 3.0*b1);
+  float b3 = 0.5 + 0.5*sin(41.0*a + 0.5*t + 5.0*b2);
+  float beams = b1*(0.5*b2 + 0.5*b3);
+  beams *= beams;
 
-  float waves = 0.7*n2*n1 + 0.3*n1;
+  float fade = smoothstep(0.95, 0.1, up)*smoothstep(-0.4, 0.05, viewDir.y);
+  float grad = (1.0-up)*(1.0-up);
 
-  float grad = 0.5 + 0.5*viewDir.y;
-  float streaks = waves*(1.0 - grad*grad*grad);
-  streaks += (1.0-streaks)*smoothstep(1.0-waves, -1.0, viewDir.y);
-
-  float f = 0.3*streaks + 0.7*smoothstep(1.0, -0.5, viewDir.y);
-  float h = streaks*streaks;
-  float g = h*h;
-  g *= g;
-
-  vec3 sky = mix(zenithCol, horizonCol, f*f);
-  sky += (0.1*streaks + 2.0*g*g*g + h*h*h)*vec3(2.0,0.5,0.0);
-  sky += 0.25*streaks*spectrum(sin(2.0*viewDir.x*viewDir.y+t));
+  vec3 sky = mix(zenithCol, horizonCol, grad);
+  sky += NL_END_BEAM_COL*(NL_END_BEAM*beams*fade + 0.15*grad);
 
   return sky;
 }

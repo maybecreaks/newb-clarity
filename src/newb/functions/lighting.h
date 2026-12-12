@@ -18,6 +18,23 @@ vec3 sunLightTint(float dayFactor, float rain) {
   return tint;
 }
 
+vec3 nlSkyAmbient(nl_skycolor skycol, nl_environment env) {
+  vec3 a = skycol.horizon + skycol.zenith;
+  if (env.underwater) {
+    return a;
+  }
+  float nightFactor = step(env.dayFactor, 0.0);
+  float dawnFactor = 1.0-env.dayFactor*env.dayFactor;
+  dawnFactor *= dawnFactor*dawnFactor;
+  dawnFactor *= mix(1.0, dawnFactor*dawnFactor, nightFactor);
+  float dayAmt = smoothstep(-0.2, 0.3, env.dayFactor);
+  float intensity = mix(NL_NIGHT_AMBIENT, NL_DAY_AMBIENT, dayAmt);
+  intensity = mix(intensity, NL_DAWN_AMBIENT, dawnFactor);
+  float m = max(a.r, max(a.g, a.b));
+  vec3 hue = mix(vec3_splat(1.0), a/max(m, 0.0001), NL_AMBIENT_SATURATION);
+  return hue*intensity;
+}
+
 vec3 nlLighting(
   sampler2D tex, nl_skycolor skycol, nl_environment env, vec3 wPos, out vec3 torchColor, vec3 COLOR,
   vec2 uv1, vec2 lit, bool isTree, float shade, highp float t, float renderdistance, float TIME_OF_DAY, vec3 CAMERA_POS
@@ -41,6 +58,7 @@ vec3 nlLighting(
   #endif
 
   vec3 torchLight = torchColor*torchAttenuation;
+  torchLight = max(mix(vec3_splat(luminance(torchLight)), torchLight, NL_TORCH_SATURATION), vec3_splat(0.0));
   float gameBrightness = texelFetch(tex, ivec2(0,0), 0).g;
   float lum = 0.0;
 
@@ -51,7 +69,7 @@ vec3 nlLighting(
     light *= gameBrightness;
 
     lum = luminance(light);
-    light += skycol.horizon/(1.0+lum);
+    light += (env.end ? skycol.horizon : colorCorrectionInv(env.fogCol))/(1.0+lum);
 
   } else {
     // overworld lighting
@@ -95,7 +113,7 @@ vec3 nlLighting(
 
     // sky ambient
     lum = luminance(light);
-    light += (skycol.horizon + skycol.zenith)*(uv1.y/(1.0+lum));
+    light += nlSkyAmbient(skycol, env)*(uv1.y/(1.0+lum));
 
   }
 
@@ -146,7 +164,7 @@ vec3 nlEntityLighting(nl_skycolor skycol, nl_environment env, vec3 pos, vec4 nor
     light *= min(tileLightCol.b, 0.25);
 
     lum = luminance(light);
-    light += skycol.horizon/(1.0+lum);
+    light += (env.end ? skycol.horizon : colorCorrectionInv(env.fogCol))/(1.0+lum);
   } else {
     tl = max(tl-0.08, 0.0);
     tl *= 4.0*tl;
@@ -169,7 +187,7 @@ vec3 nlEntityLighting(nl_skycolor skycol, nl_environment env, vec3 pos, vec4 nor
 
     // sky ambient
     lum = luminance(light);
-    light += (skycol.horizon + skycol.zenith)*(l/(1.0+lum));
+    light += nlSkyAmbient(skycol, env)*(l/(1.0+lum));
   }
 
   // torch light
@@ -227,7 +245,8 @@ vec4 nlEntityEdgeHighlightPreprocess(vec2 texcoord) {
 vec4 nlLavaNoise(vec3 gPos, float t) {
   float n = movingNoise2D(gPos.xz + gPos.yy, NL_LAVA_NOISE_SPEED*t, 0.9);
   n *= n;
-  return vec4(mix(vec3(0.7, 0.4, 0.0)*smoothstep(-0.1, 0.5, n), vec3_splat(1.5), n*n),n);
+  vec3 base = vec3(1.5, 0.8, 0.1)*(0.75 + 0.25*smoothstep(-0.1, 0.5, n));
+  return vec4(mix(base, vec3(2.6, 2.0, 0.9), n*n), n);
 }
 
 #endif

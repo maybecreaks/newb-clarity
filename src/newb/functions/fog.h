@@ -15,6 +15,18 @@ float nlRenderFogFade(float relativeDist, vec3 FOG_COLOR, vec2 FOG_CONTROL) {
   #endif
 }
 
+float nlVolumetricFog(float fade, float cam_y, float pos_y, float dist, float rain, float sky_light) {
+  float h0 = max(cam_y - NL_VFOG_BASE, 0.0);
+  float h1 = max(pos_y - NL_VFOG_BASE, 0.0);
+  float e0 = exp(-NL_VFOG_FALLOFF*h0);
+  float e1 = exp(-NL_VFOG_FALLOFF*h1);
+  float dh = NL_VFOG_FALLOFF*(h1 - h0);
+  float avg = abs(dh) < 0.001 ? e0 : (e0 - e1)/dh;
+  float tau = NL_VFOG_DENSITY*(1.0 + 2.0*rain)*avg*dist;
+  float vf = (1.0 - exp(-tau))*smoothstep(0.3, 0.9, sky_light);
+  return fade + (1.0-fade)*vf;
+}
+
 float nlRenderGodRayIntensity(vec3 cPos, vec3 worldPos, float t, vec2 uv1, float relativeDist, vec3 FOG_COLOR) {
   // offset wPos (only works upto 16 blocks)
   vec3 offset = cPos - 16.0*fract(worldPos*0.0625);

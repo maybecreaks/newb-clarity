@@ -11,6 +11,21 @@
     },
     "the_end": {
       "fog_identifier": "newb:fog_the_end"
+    },
+    "hell": {
+      "fog_identifier": "newb:fog_nether_wastes"
+    },
+    "crimson_forest": {
+      "fog_identifier": "newb:fog_crimson_forest"
+    },
+    "warped_forest": {
+      "fog_identifier": "newb:fog_warped_forest"
+    },
+    "soulsand_valley": {
+      "fog_identifier": "newb:fog_soulsand_valley"
+    },
+    "basalt_deltas": {
+      "fog_identifier": "newb:fog_basalt_deltas"
     }
   }
 }

@@ -38,7 +38,7 @@ void main() {
   env.rainFactor = rain;
   env = calculateSunParams(env, TimeOfDay.x);
 
-  nl_skycolor skycol = nlOverworldSkyColors(env);
+  vec3 cloudcol = nlCloudCol(env.dayFactor);
   vec3 pos = a_position;
   vec3 worldPos;
 
@@ -50,7 +50,7 @@ void main() {
       pos.y *= (NL_CLOUD0_THICKNESS + rain*(NL_CLOUD0_RAIN_THICKNESS - NL_CLOUD0_THICKNESS));
       worldPos = mul(model, vec4(pos, 1.0)).xyz;
 
-      color.rgb = skycol.zenith + skycol.horizonEdge;
+      color.rgb = cloudcol;
       color.rgb += dot(color.rgb, vec3(0.3,0.4,0.3))*a_position.y;
       color.rgb *= 1.0 - 0.8*rain;
       color.rgb = colorCorrection(color.rgb);
@@ -81,7 +81,7 @@ void main() {
         vec3 cloudPos = worldPos;
         cloudPos.xz += CameraPosition.xz;
 
-        color = renderCloudsSimple(skycol, cloudPos, t, rain);
+        color = renderCloudsSimple(cloudcol, cloudPos, t, rain);
 
         // cloud depth
         worldPos.y -= NL_CLOUD1_DEPTH*color.a*3.3;
@@ -96,8 +96,8 @@ void main() {
         color.rgb = colorCorrection(color.rgb);
       #else // NL_CLOUD_TYPE 2
         v_dayFactor = env.dayFactor;
-        v_color1 = vec4(skycol.zenith, rain);
-        v_color2 = vec4(skycol.horizonEdge, ViewPositionAndTime.w);
+        v_color1 = vec4(0.5*cloudcol, rain);
+        v_color2 = vec4(0.5*cloudcol, ViewPositionAndTime.w);
         color = vec4(worldPos, fade);
       #endif 
     #endif
@@ -120,8 +120,13 @@ void main() {
 
     v_dayFactor = env.dayFactor;
     v_color0 = vec4(worldPos, h*h);
-    v_color1 = vec4(skycol.zenith, rain);
-    v_color2 = vec4(skycol.horizonEdge, ViewPositionAndTime.w);
+    #if NL_CLOUD_TYPE == 4
+      v_color1 = vec4(cloudcol, rain);
+      v_color2 = vec4(cloudcol, ViewPositionAndTime.w);
+    #else
+      v_color1 = vec4(0.5*cloudcol, rain);
+      v_color2 = vec4(0.5*cloudcol, ViewPositionAndTime.w);
+    #endif
     gl_Position = apos;
   #endif
 }

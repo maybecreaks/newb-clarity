@@ -1,0 +1,22 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "newb:fog_basalt_deltas"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.04,
+        "fog_end": 0.7,
+        "fog_color": "#a38fa6",
+        "render_distance_type": "render"
+      },
+      "water": {
+        "fog_start": 0.0,
+        "fog_end": 15.0,
+        "fog_color": "#62529e",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

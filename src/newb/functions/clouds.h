@@ -26,11 +26,20 @@ float cloudNoise2D(vec2 p, highp float t, float rain) {
   return n*n;
 }
 
+vec3 nlCloudCol(float dayFactor) {
+  float nightFactor = step(dayFactor, 0.0);
+  float dawnFactor = 1.0-dayFactor*dayFactor;
+  dawnFactor *= dawnFactor*dawnFactor;
+  dawnFactor *= mix(1.0, dawnFactor*dawnFactor, nightFactor);
+  vec3 col = mix(NL_CLOUD_DAY_COL, NL_CLOUD_NIGHT_COL, nightFactor);
+  return mix(col, NL_CLOUD_DAWN_COL, dawnFactor);
+}
+
 // simple clouds
-vec4 renderCloudsSimple(nl_skycolor skycol, vec3 pos, highp float t, float rain) {
+vec4 renderCloudsSimple(vec3 cloudCol, vec3 pos, highp float t, float rain) {
   pos.xz *= NL_CLOUD1_SCALE;
   float d = cloudNoise2D(pos.xz, t, rain);
-  vec4 col = vec4(skycol.horizonEdge + skycol.zenith, smoothstep(0.1,0.6,d));
+  vec4 col = vec4(cloudCol, smoothstep(0.1,0.6,d));
   col.rgb += 1.5*dot(col.rgb, vec3(0.3,0.4,0.3))*smoothstep(0.6,0.2,d)*col.a;
   col.rgb *= 1.0 - 0.8*rain;
   return col;
@@ -142,6 +151,34 @@ vec4 renderClouds(vec2 p, float t, float rain, vec3 horizonCol, vec3 zenithCol, 
   return col;
 }
 
+float cloudTri(vec2 p) {
+  vec2 s = p + (p.x+p.y)*0.3660254;
+  vec2 i = floor(s);
+  vec2 f = s-i;
+  float a = rand(i);
+  float d = rand(i+vec2(1.0,1.0));
+  float side = step(f.y, f.x);
+  float b = mix(rand(i+vec2(0.0,1.0)), rand(i+vec2(1.0,0.0)), side);
+  float wb = mix(f.y-f.x, f.x-f.y, side);
+  float wa = 1.0-mix(f.y, f.x, side);
+  float wd = mix(f.x, f.y, side);
+  return a*wa + b*wb + d*wd;
+}
+
+vec4 renderCloudsVibrant(vec2 p, float t, float rain, vec3 cloudCol, const vec2 scale, const float speed, const float density) {
+  p = p*scale + vec2(1.0,0.35)*(t*speed);
+  float n = 0.62*cloudTri(p) + 0.38*cloudTri(2.7*p + vec2(5.2,1.3));
+  float thr = 0.78 - 0.42*density - 0.1*rain;
+  float edge = smoothstep(thr, thr+0.02, n);
+  float core = smoothstep(thr+0.02, thr+0.16, n);
+  float rim = edge*(1.0-core);
+  vec4 col;
+  col.a = edge;
+  col.rgb = cloudCol*(0.82 + 0.18*core + 0.5*rim);
+  col.rgb *= 1.0-0.7*rain;
+  return col;
+}
+
 // aurora is rendered on clouds layer
 #ifdef NL_AURORA
 vec4 renderAurora(vec3 p, float t, float rain, float dayFactor) {
@@ -176,7 +213,7 @@ vec4 nlCloudAuroraReflection(nl_skycolor skycol, nl_environment env, vec3 viewDi
   #endif
 
   #if NL_CLOUD_TYPE == 1
-    vec4 clouds = renderCloudsSimple(skycol, cloudPos.xyy, t, env.rainFactor);
+    vec4 clouds = renderCloudsSimple(nlCloudCol(env.dayFactor), cloudPos.xyy, t, env.rainFactor);
     clouds.a *= fade;
     refl = vec4(mix(refl.rgb, clouds.rgb, clouds.a), min(refl.a + clouds.a, 1.0));
   #endif

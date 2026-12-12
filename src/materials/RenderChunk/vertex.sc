@@ -117,6 +117,11 @@ void main() {
   vec4 fogColor;
   fogColor.rgb = nlRenderSky(skycol, env, viewDir, t, true);
   fogColor.a = nlRenderFogFade(relativeDist, FogColor.rgb, FogAndDistanceControl.xy);
+  #ifdef NL_VOLUMETRIC_FOG
+    if (!(env.nether || env.end || env.underwater)) {
+      fogColor.a = nlVolumetricFog(fogColor.a, CameraPosition.y, gPos.y, camDis, env.rainFactor, uv1.y);
+    }
+  #endif
   #if defined(NL_GODRAY) && defined(NL_FOG)
     fogColor.a = mix(fogColor.a, 1.0, min(NL_GODRAY*nlRenderGodRayIntensity(cPos, worldPos, t, uv1, relativeDist, FogColor.rgb), 1.0));
   #endif

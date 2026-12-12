@@ -19,21 +19,11 @@ bool detectEnd(vec3 FOG_COLOR) {
   return FOG_COLOR.r==FOG_COLOR.b && (FOG_COLOR.r-FOG_COLOR.g>0.24 || (FOG_COLOR.g==0.0 && FOG_COLOR.r>0.1));
 }
 
-bool detectNether(vec3 FOG_COLOR, vec2 FOG_CONTROL) {
-  // fogctrl.xy varies with renderdistance
-  // x range (0.03,0.14)
-
-  // reverse plotted relation (5,6,7,8,9,11,12,20,96 chunks data) with an accuracy of 0.02
-  float expectedFogX = 0.029 + (0.09*FOG_CONTROL.y*FOG_CONTROL.y);
-
-  // nether wastes, basalt delta, crimson forest, wrapped forest, soul sand valley
-  bool netherFogCtrl = (FOG_CONTROL.x<0.14  && abs(FOG_CONTROL.x-expectedFogX) < 0.02);
-  bool netherFogCol = (FOG_COLOR.r+FOG_COLOR.g)>0.0;
-
-  // consider underlava as nether
-  bool underLava = FOG_CONTROL.x == 0.0 && FOG_COLOR.b == 0.0 && FOG_COLOR.g < 0.18 && FOG_COLOR.r-FOG_COLOR.g > 0.1;
-
-  return (netherFogCtrl && netherFogCol) || underLava;
+bool detectNether(vec3 fog_col, vec2 fog_ctrl) {
+  bool nether_fog_ctrl = fog_ctrl.x > 0.0 && fog_ctrl.x < 0.18;
+  bool nether_fog_col = (fog_col.r+fog_col.g) > 0.0;
+  bool under_lava = fog_ctrl.x == 0.0 && fog_col.b == 0.0 && fog_col.g < 0.18 && fog_col.r-fog_col.g > 0.1;
+  return (nether_fog_ctrl && nether_fog_col) || under_lava;
 }
 
 bool detectUnderwater(vec3 FOG_COLOR, vec2 FOG_CONTROL) {
