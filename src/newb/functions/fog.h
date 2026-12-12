@@ -15,6 +15,7 @@ float nlRenderFogFade(float relativeDist, vec3 FOG_COLOR, vec2 FOG_CONTROL) {
   #endif
 }
 
+#ifdef NL_VOLUMETRIC_FOG
 float nlVolumetricFog(float fade, float cam_y, float pos_y, float dist, float rain, float sky_light) {
   float h0 = max(cam_y - NL_VFOG_BASE, 0.0);
   float h1 = max(pos_y - NL_VFOG_BASE, 0.0);
@@ -26,6 +27,7 @@ float nlVolumetricFog(float fade, float cam_y, float pos_y, float dist, float ra
   float vf = (1.0 - exp(-tau))*smoothstep(0.3, 0.9, sky_light);
   return fade + (1.0-fade)*vf;
 }
+#endif
 
 float nlRenderGodRayIntensity(vec3 cPos, vec3 worldPos, float t, vec2 uv1, float relativeDist, vec3 FOG_COLOR) {
   // offset wPos (only works upto 16 blocks)

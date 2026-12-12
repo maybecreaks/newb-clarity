@@ -7,5 +7,6 @@ if [ ! -f "$target/src/newb/config.h" ]; then
   exit 1
 fi
 cp -r "$here/src" "$target/"
-cp -r "$here/assets" "$target/"
+[ -d "$here/assets" ] && cp -r "$here/assets" "$target/"
+rm -f "$target/src/newb/defaults.h"
 echo "applied"
