@@ -47,7 +47,7 @@ vec4 nlWater(
     }
   #endif
 
-  #if defined(NL_CLOUD_AURORA_REFLECTION)
+  #if defined(NL_CLOUD_AURORA_REFLECTION) && NL_CLOUD_TYPE == 1
     if (viewDir.y < 0.0) {
       vec4 cloudRefl = nlCloudAuroraReflection(skycol, env, viewDir, wPos, CAMERA_POS, t);
       waterRefl = mix(waterRefl, cloudRefl.rgb, cloudRefl.a);

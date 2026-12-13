@@ -115,7 +115,6 @@ void main() {
   relativeDist += RenderChunkFogAlpha.x;
 
   vec4 fogColor;
-  fogColor.rgb = nlRenderSky(skycol, env, viewDir, t, true);
   fogColor.a = nlRenderFogFade(relativeDist, FogColor.rgb, FogAndDistanceControl.xy);
   #ifdef NL_VOLUMETRIC_FOG
     if (!(env.nether || env.end || env.underwater)) {
@@ -125,11 +124,6 @@ void main() {
   #if defined(NL_GODRAY) && defined(NL_FOG)
     fogColor.a = mix(fogColor.a, 1.0, min(NL_GODRAY*nlRenderGodRayIntensity(cPos, worldPos, t, uv1, relativeDist, FogColor.rgb), 1.0));
   #endif
-
-  if (env.nether) {
-    // blend fog with void color
-    fogColor.rgb = colorCorrectionInv(FogColor.rgb);
-  }
 
   #if defined(NL_CLOUDY_FOG) && defined(NL_FOG)
     float fg = smoothstep(0.0, 1.0-NL_CLOUDY_FOG, relativeDist);
@@ -159,6 +153,15 @@ void main() {
       fogColor.a = mix(fogColor.a, 1.0, humidAir*NL_RAIN_MIST_OPACITY);
     }
   #endif
+
+  if (env.nether) {
+    // blend fog with void color
+    fogColor.rgb = colorCorrectionInv(FogColor.rgb);
+  } else if (fogColor.a > 0.004) {
+    fogColor.rgb = nlRenderSky(skycol, env, viewDir, t, true);
+  } else {
+    fogColor.rgb = vec3(0.0, 0.0, 0.0);
+  }
 
   if (env.underwater) {
     nlUnderwaterLighting(light, pos.xyz, lit, uv1, tiledCpos, cPos, t, skycol.horizon);

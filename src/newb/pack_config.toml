@@ -1,5 +1,5 @@
 name = "newb clarity"
-version = [0, 0, 4]
+version = [0, 0, 5]
 min_supported_mc_version = [1, 26, 60]
 description = '''
 §c%w

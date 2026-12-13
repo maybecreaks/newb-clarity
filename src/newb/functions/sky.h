@@ -89,7 +89,10 @@ vec3 applySunGlow(vec3 rd, vec3 sunDir, vec3 skyColor, vec3 glowColor, float sun
   float s16 = s4 * s4;
   float s64 = s16 * s16 * s16 * s16;
   float azPos = max(az * 0.5 + 0.5, 1e-4);
-  float band = exp(-abs(rd.y) * 6.0) * pow(azPos, 1.5) * sunsetFactor * (1.0 - rainFactor);
+  float band = 0.0;
+  if (sunsetFactor > 0.001) {
+    band = exp(-abs(rd.y) * 6.0) * pow(azPos, 1.5) * sunsetFactor * (1.0 - rainFactor);
+  }
   float glowWeight = band * 0.40 + s4 * 0.18 + s16 * 0.32 + s64 * 0.45;
   float horFade = smoothstep(-0.20, 0.05, rd.y);
   float finalGlow = glowWeight * horFade;
@@ -101,8 +104,11 @@ vec3 nlSurfaceSunGlow(vec3 col, nl_environment env, vec3 viewDir, float amount, 
   float dawnFactor = 1.0-env.dayFactor*env.dayFactor;
   float sunsetFactor = dawnFactor*dawnFactor;
   sunsetFactor *= mix(1.0, sunsetFactor*sunsetFactor, nightFactor);
-  vec3 glowCol = mix(NL_SUN_GLOW_COL, NL_SUN_GLOW_DAWN_COL, sunsetFactor)*(NL_SUN_GLOW*strength);
   viewDir.y = -viewDir.y;
+  if (sunsetFactor < 0.01 && dot(viewDir, env.sunDir) < 0.25) {
+    return col;
+  }
+  vec3 glowCol = mix(NL_SUN_GLOW_COL, NL_SUN_GLOW_DAWN_COL, sunsetFactor)*(NL_SUN_GLOW*strength);
   return mix(col, applySunGlow(viewDir, env.sunDir, col, glowCol, sunsetFactor, env.rainFactor), amount);
 }
 
@@ -137,9 +143,11 @@ vec3 renderOverworldSky(nl_skycolor skyCol, nl_environment env, vec3 viewDir, bo
     float sunsetFactor = dawnFactor*dawnFactor;
     sunsetFactor *= mix(1.0, sunsetFactor*sunsetFactor, nightFactor);
     float glowScale = NL_SUN_GLOW*(isSkyPlane ? 1.0 : NL_SUN_GLOW_TERRAIN);
-    vec3 sunGlowCol = mix(NL_SUN_GLOW_COL, NL_SUN_GLOW_DAWN_COL, sunsetFactor)*glowScale;
-    sky = applySunGlow(viewDir, env.sunDir, sky, sunGlowCol, sunsetFactor, env.rainFactor);
-    if (env.moonDir.y > -0.2) {
+    if (sunsetFactor > 0.01 || dot(viewDir, env.sunDir) > 0.25) {
+      vec3 sunGlowCol = mix(NL_SUN_GLOW_COL, NL_SUN_GLOW_DAWN_COL, sunsetFactor)*glowScale;
+      sky = applySunGlow(viewDir, env.sunDir, sky, sunGlowCol, sunsetFactor, env.rainFactor);
+    }
+    if (env.moonDir.y > -0.2 && dot(viewDir, env.moonDir) > 0.25) {
       sky = applySunGlow(viewDir, env.moonDir, sky, NL_MOON_GLOW_COL*glowScale, 0.0, env.rainFactor);
     }
   }
@@ -207,6 +215,10 @@ vec3 nlRenderSky(nl_skycolor skycol, nl_environment env, vec3 viewDir, float t, 
 
 // shooting star
 vec3 nlRenderShootingStar(vec3 viewDir, vec3 FOG_COLOR, float t) {
+  if (FOG_COLOR.r + FOG_COLOR.g + FOG_COLOR.b > 1.0) {
+    return vec3_splat(0.0);
+  }
+
   // transition vars
   float h = t / (NL_SHOOTING_STAR_DELAY + NL_SHOOTING_STAR_PERIOD);
   float h0 = floor(h);

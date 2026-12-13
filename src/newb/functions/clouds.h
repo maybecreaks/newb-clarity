@@ -196,6 +196,9 @@ float cloudHashVV(highp vec2 c) {
 }
 
 vec4 renderCloudsVV(vec3 dir, highp vec2 camOffset, highp float t, float rain, vec3 cloudCol, float opacityScale) {
+  if (dir.y < 0.04) {
+    return vec4_splat(0.0);
+  }
   float ay = max(dir.y, 0.02);
   highp vec2 base = dir.xz/ay*NL_CLOUD5_SCALE + camOffset + vec2(t*NL_CLOUD5_SPEED, t*NL_CLOUD5_SPEED);
   float thr = NL_CLOUD5_THRESHOLD - 0.12*rain;
@@ -232,6 +235,10 @@ vec4 renderCloudsVV(vec3 dir, highp vec2 camOffset, highp float t, float rain, v
 // aurora is rendered on clouds layer
 #ifdef NL_AURORA
 vec4 renderAurora(vec3 p, float t, float rain, float dayFactor) {
+  if (dayFactor >= 0.0) {
+    return vec4_splat(0.0);
+  }
+
   t *= NL_AURORA_VELOCITY;
   p.xz *= NL_AURORA_SCALE;
   p.xz += 0.05*sin(p.x*4.0 + 20.0*t);

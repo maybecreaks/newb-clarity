@@ -56,7 +56,7 @@ vec4 nlRefl(
           }
         #endif
 
-        #ifdef NL_CLOUD_AURORA_REFLECTION
+        #if defined(NL_CLOUD_AURORA_REFLECTION) && NL_CLOUD_TYPE == 1
           vec4 cloudRefl = nlCloudAuroraReflection(skycol, env, viewDir, wPos, CAMERA_POS, t);
           wetRefl.rgb = mix(wetRefl.rgb, cloudRefl.rgb, cloudRefl.a);
         #endif
