@@ -37,14 +37,14 @@
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
 
 /* Lighting */
-#define NL_SUNLIGHT_INTENSITY   3.3  // 1.0 weak ~ 5.0 bright
-#define NL_TORCHLIGHT_INTENSITY 1.4  // 0.5 weak ~ 3.0 bright
+#define NL_SUNLIGHT_INTENSITY   3.7  // 1.0 weak ~ 5.0 bright
+#define NL_TORCHLIGHT_INTENSITY 1.9  // 0.5 weak ~ 3.0 bright
 #define NL_SHADOW_INTENSITY     0.8  // 0.0 no shadow ~ 1.0 strong shadow
 #define NL_SIDE_SHADOW          0.2  // 0.0 no side shadow ~ 0.6 dark shadow on block sides
-#define NL_MIN_LIGHTING_BOOST   1.5  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
+#define NL_MIN_LIGHTING_BOOST   1.2  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
 #define NL_DAY_AMBIENT          6.5  // 1.0 dim ~ 10.0 bright sky light in shadows at day
 #define NL_DAWN_AMBIENT         2.8  // 1.0 dim ~ 6.0 bright sky light in shadows at sunrise/sunset
-#define NL_NIGHT_AMBIENT        0.6  // 0.1 very dark ~ 2.0 bright sky light at night
+#define NL_NIGHT_AMBIENT        0.45  // 0.1 very dark ~ 2.0 bright sky light at night
 #define NL_AMBIENT_SATURATION   0.8  // 0.0 white shadows ~ 1.0 shadows fully take the sky color
 #define NL_TORCH_SATURATION     1.3  // 1.0 normal ~ 2.0 very saturated torch light
 #define NL_BLINKING_TORCH  // [toggle] flickering light
@@ -55,9 +55,9 @@
 #define NL_END_AMBIENT    vec3(1.1,0.12,2.2)
 
 /* Sun/moon light color */
-#define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.45,0.1)
-#define NL_NOON_SUNLIGHT_COL   vec3(1.45,1.3,1.05)
-#define NL_NIGHT_MOONLIGHT_COL vec3(0.06,0.12,0.34)
+#define NL_DAWN_SUNLIGHT_COL   vec3(1.0,0.6,0.4)
+#define NL_NOON_SUNLIGHT_COL   vec3(1.3,1.42,1.5)
+#define NL_NIGHT_MOONLIGHT_COL vec3(0.05,0.1,0.26)
 
 /* Torch colors */
 #define NL_OVERWORLD_TORCH_COL  vec3(1.0,0.5,0.1)
@@ -78,15 +78,15 @@
 #define NL_SKY_RAIN_MIX_FACTOR 0.9
 
 /* Sky colors - zenith=top, horizon=bottom */
-#define NL_DAWN_ZENITH_COL   vec3(8.325,1.576,0.105)
-#define NL_DAWN_HORIZON_COL  vec3(4.687,0.382,0.036)
-#define NL_DAWN_EDGE_COL     vec3(4.687,1.202,0.151)
-#define NL_DAY_ZENITH_COL    vec3(0.105,1.414,8.325)
-#define NL_DAY_HORIZON_COL   vec3(0.295,2.439,4.687)
-#define NL_DAY_EDGE_COL      vec3(2.51,4.051,4.687)
-#define NL_NIGHT_ZENITH_COL  vec3(0.105,0.207,0.705)
-#define NL_NIGHT_HORIZON_COL vec3(0.204,0.34,0.834)
-#define NL_NIGHT_EDGE_COL    vec3(0.276,0.452,1.034)
+#define NL_DAWN_ZENITH_COL   vec3(2.421,1.934,2.549)
+#define NL_DAWN_HORIZON_COL  vec3(2.431,1.584,1.366)
+#define NL_DAWN_EDGE_COL     vec3(3.617,2.994,2.32)
+#define NL_DAY_ZENITH_COL    vec3(0.769,2.091,3.1)
+#define NL_DAY_HORIZON_COL   vec3(0.89,2.327,2.749)
+#define NL_DAY_EDGE_COL      vec3(1.468,3.06,3.32)
+#define NL_NIGHT_ZENITH_COL  vec3(0.172,0.207,0.306)
+#define NL_NIGHT_HORIZON_COL vec3(0.179,0.214,0.315)
+#define NL_NIGHT_EDGE_COL    vec3(0.274,0.336,0.488)
 #define NL_RAIN_ZENITH_COL   vec3(0.47,0.51,0.56)
 #define NL_RAIN_HORIZON_COL  vec3(0.6,0.6,0.6)
 
@@ -121,7 +121,7 @@
 #define NL_WATER_TEX_OPACITY 0.3  // 0.0 plain water ~ 1.0 vanilla water texture
 #define NL_WATER_WAVE             // [toggle] wave effect
 //#define NL_WATER_REFL_MASK      // [toggle] fake water reflection mask
-#define NL_WATER_TINT vec3(0.52,0.9,0.45)
+#define NL_WATER_TINT vec3(0.2,0.95,1.2)
 
 /* Underwater */
 #define NL_UNDERWATER_BRIGHTNESS 0.8         // 0.0 dark ~ 3.0 bright
@@ -131,12 +131,12 @@
 #define NL_UNDERWATER_TINT vec3(0.9,1.0,0.9) // fog tint color when underwater
 
 /* Cloud colors */
-#define NL_CLOUD_DAY_COL   vec3(1.928,3.682,3.984)
-#define NL_CLOUD_DAWN_COL  vec3(3.984,2.165,1.152)
-#define NL_CLOUD_NIGHT_COL vec3(0.577,0.72,1.459)
+#define NL_CLOUD_DAY_COL   vec3(2.814,3.626,3.644)
+#define NL_CLOUD_DAWN_COL  vec3(3.04,2.474,2.061)
+#define NL_CLOUD_NIGHT_COL vec3(0.515,0.57,0.753)
 
 /* Cloud type */
-#define NL_CLOUD_TYPE 4 // 0:vanilla, 1:soft, 2:rounded, 3:realistic, 4:vibrant
+#define NL_CLOUD_TYPE 5 // 0:vanilla, 1:soft, 2:rounded, 3:realistic, 4:vibrant, 5:vibrant visuals
 
 /* Vibrant cloud settings */
 #define NL_CLOUD4_SCALE vec2(0.05, 0.05) // 0.01 huge ~ 0.2 tiny
@@ -210,8 +210,8 @@
 #define NL_SUN_GLOW_ENTITIES 1.0     // [toggle] 0.0 none ~ 3.0 strong sun glow on entities and held items
 #define NL_SUN_GLOW_WATER 0.8        // [toggle] 0.0 none ~ 3.0 extra sun glow in water and wet ground reflections
 #define NL_SUN_GLOW_TERRAIN 1.3      // 0.0 no glow on distant terrain ~ 3.0 strong glow
-#define NL_SUN_GLOW_COL vec3(3.0,2.4,1.6)
-#define NL_SUN_GLOW_DAWN_COL vec3(4.0,1.5,0.5)
+#define NL_SUN_GLOW_COL vec3(2.6,3.0,3.1)
+#define NL_SUN_GLOW_DAWN_COL vec3(3.4,2.5,1.5)
 #define NL_MOON_GLOW_COL vec3(0.4,0.55,1.0)
 #define NL_SUN_SIZE  2.0           // 0.3 tiny ~ 4.0 massive
 #define NL_MOON_SIZE 2.0           // 0.3 tiny ~ 4.0 massive
@@ -244,6 +244,21 @@
 //#define NL_LAVA_NOISE_BUMP 0.2 // [toggle] 0.1 subtle ~ 0.8 massive waves
 #define NL_LAVA_NOISE_SPEED 0.2  // 0.0 still ~ 0.8 fast
 
+/* Vibrant Visuals cloud settings (cloud type 5) */
+#define NL_CLOUD5_SCALE 6.0          // 2.0 huge cells ~ 20.0 tiny cells
+#define NL_CLOUD5_SPEED 0.05         // 0.0 static ~ 0.5 fast moving
+#define NL_CLOUD5_LAYERS 3           // 1 fastest ~ 5 smoothest edges (slower)
+#define NL_CLOUD5_THRESHOLD 0.78     // 0.6 overcast ~ 0.9 few clouds
+#define NL_CLOUD5_OPACITY 0.75       // 0.2 ghostly ~ 1.0 solid
+#define NL_CLOUD5_PARALLAX 0.02      // 0.0 fixed to the sky ~ 0.1 moves when you walk
+#define NL_CLOUD_DAWN_OPACITY 0.3    // 0.0 invisible ~ 1.0 same as day (sunrise/sunset)
+#define NL_CLOUD_NIGHT_OPACITY 0.25  // 0.0 invisible ~ 1.0 same as day (night)
+
+/* Hit flash on entities and armor */
+#define NL_HIT_RED 1.3                 // [toggle] 0.5 subtle ~ 2.0 solid red hit flash on entities and armor
+#define NL_HIT_COL vec3(1.0,0.0,0.02)
+#define NL_HIT_LIGHT vec3(1.0,0.12,0.06)
+
 /*
   NEWB SHADER SUBPACK CONFIG
   This part contains custom configuration options for each subpack.
@@ -257,6 +272,8 @@
 */
 
 #ifdef LITE
+  #undef NL_CLOUD_TYPE
+  #define NL_CLOUD_TYPE 4
   #define NO_WAVE
   #define NO_FOG
   #undef NL_SUN_GLOW_BLOCKS
