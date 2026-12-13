@@ -174,6 +174,8 @@ void main() {
 
   #if defined(NL_GLOW_SHIMMER) && !(defined(RENDER_AS_BILLBOARDS) || defined(SEASONS))
     float shimmer = nlGlowShimmer(cPos, t);
+    bool isLavaTop = (a_color0.r+a_color0.g+a_color0.b) > 2.999 && bPos.y < 0.891 && bPos.y > 0.889 && uv1.x > 0.81 && uv1.x < 0.876 && uv0.y > 0.5;
+    shimmer = (isLavaTop || env.nether) ? 1.0 : shimmer;
   #else
     float shimmer = 1.0;
   #endif

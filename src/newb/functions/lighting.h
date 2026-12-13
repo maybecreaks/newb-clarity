@@ -220,7 +220,12 @@ vec3 nlEntityLighting(nl_skycolor skycol, nl_environment env, vec3 pos, vec4 nor
   }
 
   lum = luminance(light);
-  light += vec3_splat(overlayCol.a*(1.5/(1.0+lum)));
+  #ifdef NL_HIT_RED
+    float hitIsRed = step(0.5, overlayCol.r - max(overlayCol.g, overlayCol.b));
+    light += mix(vec3_splat(1.0), NL_HIT_LIGHT, hitIsRed)*(overlayCol.a*(1.5/(1.0+lum)));
+  #else
+    light += vec3_splat(overlayCol.a*(1.5/(1.0+lum)));
+  #endif
 
   return light;
 }

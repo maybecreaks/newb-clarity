@@ -179,6 +179,56 @@ vec4 renderCloudsVibrant(vec2 p, float t, float rain, vec3 cloudCol, const vec2 
   return col;
 }
 
+#if NL_CLOUD_TYPE == 5
+float nlCloudOpacity(float dayFactor) {
+  float nightFactor = step(dayFactor, 0.0);
+  float dawnFactor = 1.0-dayFactor*dayFactor;
+  dawnFactor *= dawnFactor*dawnFactor;
+  dawnFactor *= mix(1.0, dawnFactor*dawnFactor, nightFactor);
+  float o = mix(1.0, NL_CLOUD_NIGHT_OPACITY, nightFactor);
+  return mix(o, NL_CLOUD_DAWN_OPACITY, dawnFactor);
+}
+
+float cloudHashVV(highp vec2 c) {
+  highp vec3 h = fract(vec3(c.xyx)*0.1031);
+  h += dot(h, h.yzx + 33.33);
+  return fract((h.x + h.y)*h.z);
+}
+
+vec4 renderCloudsVV(vec3 dir, highp vec2 camOffset, highp float t, float rain, vec3 cloudCol, float opacityScale) {
+  float ay = max(dir.y, 0.02);
+  highp vec2 base = dir.xz/ay*NL_CLOUD5_SCALE + camOffset + vec2(t*NL_CLOUD5_SPEED, t*NL_CLOUD5_SPEED);
+  float thr = NL_CLOUD5_THRESHOLD - 0.12*rain;
+
+  float density = 0.0;
+  float opacity = 0.0;
+  for (int i = 0; i < NL_CLOUD5_LAYERS; i++) {
+    highp vec2 dp = base*(1.0 + float(i)*0.012);
+    float count = 0.0;
+    for (int dx = -2; dx <= 0; dx++) {
+      for (int dy = -2; dy <= 0; dy++) {
+        count += step(thr, cloudHashVV(floor(dp + vec2(float(dx), float(dy)))));
+      }
+    }
+    float d1 = clamp((count - 2.5)*0.4, 0.0, 1.0);
+    density += d1;
+    opacity = mix(opacity, 0.7, d1*0.6);
+  }
+
+  float cd = clamp(density*(2.0/float(NL_CLOUD5_LAYERS)), 0.0, 1.0);
+  float fade = mix(NL_CLOUD5_OPACITY, 0.0, smoothstep(0.0, 1.0, length(dir.xz/(ay*16.0))));
+  float a = fade*cd;
+  float b = fade*opacity;
+
+  vec3 shadowCol = cloudCol*vec3(0.55, 0.5, 0.48);
+  float alpha = 1.0 - (1.0-a)*(1.0-b);
+  vec3 col = (cloudCol*(a*(1.0-b)) + shadowCol*b)/max(alpha, 0.0001);
+  col *= 1.0 - 0.6*rain;
+
+  return vec4(col, alpha*opacityScale);
+}
+#endif
+
 // aurora is rendered on clouds layer
 #ifdef NL_AURORA
 vec4 renderAurora(vec3 p, float t, float rain, float dayFactor) {

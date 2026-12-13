@@ -48,6 +48,11 @@ void main() {
 
   albedo = applyOverlayColor(albedo, OverlayColor);
 
+  #ifdef NL_HIT_RED
+    float hitRed = step(0.5, OverlayColor.r - max(OverlayColor.g, OverlayColor.b))*clamp(OverlayColor.a*NL_HIT_RED, 0.0, 1.0);
+    albedo.rgb = mix(albedo.rgb, NL_HIT_COL, hitRed);
+  #endif
+
   albedo *= albedo;
 
   vec4 light = v_light;

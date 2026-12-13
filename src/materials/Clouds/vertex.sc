@@ -120,7 +120,7 @@ void main() {
 
     v_dayFactor = env.dayFactor;
     v_color0 = vec4(worldPos, h*h);
-    #if NL_CLOUD_TYPE == 4
+    #if NL_CLOUD_TYPE >= 4
       v_color1 = vec4(cloudcol, rain);
       v_color2 = vec4(cloudcol, ViewPositionAndTime.w);
     #else
