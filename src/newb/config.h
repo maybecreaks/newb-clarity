@@ -31,16 +31,16 @@
 #define NL_TONEMAP_TYPE 3              // 1:Exponential, 2:Reinhard, 3:Extended Reinhard, 4:ACES
 #define NL_GAMMA 1.33                  // 0.3 low ~ 2.0 high
 //#define NL_EXPOSURE 1.3              // [toggle] 0.5 dark ~ 3.0 bright
-#define NL_SATURATION 2.6            // [toggle] 0.0 grayscale ~ 4.0 super saturated
+#define NL_SATURATION 2.4            // [toggle] 0.0 grayscale ~ 4.0 super saturated
 //#define NL_TINT                      // [toggle] enable light/dark tone tinting
 #define NL_TINT_LOW  vec3(0.3,0.5,1.4) // color tint for dark tone
 #define NL_TINT_HIGH vec3(1.4,0.7,0.3) // color tint for light tone
 
 /* Lighting */
-#define NL_SUNLIGHT_INTENSITY   3.7  // 1.0 weak ~ 5.0 bright
+#define NL_SUNLIGHT_INTENSITY   3.6  // 1.0 weak ~ 5.0 bright
 #define NL_TORCHLIGHT_INTENSITY 1.9  // 0.5 weak ~ 3.0 bright
 #define NL_SHADOW_INTENSITY     0.8  // 0.0 no shadow ~ 1.0 strong shadow
-#define NL_SIDE_SHADOW          0.2  // 0.0 no side shadow ~ 0.6 dark shadow on block sides
+#define NL_SIDE_SHADOW          0.48  // 0.0 no side shadow ~ 0.6 dark shadow on block sides
 #define NL_MIN_LIGHTING_BOOST   1.2  // 1.0 minimal lighting boost for dark areas ~ 3.0 brighter dark areas
 #define NL_DAY_AMBIENT          6.5  // 1.0 dim ~ 10.0 bright sky light in shadows at day
 #define NL_DAWN_AMBIENT         2.8  // 1.0 dim ~ 6.0 bright sky light in shadows at sunrise/sunset
@@ -108,24 +108,24 @@
 //#define NL_GLOW_LEAK 0.6        // [toggle] 0.08 subtle ~ 1.0 100% brightness of NL_GLOW_TEX
 
 /* Waving */
-#define NL_PLANTS_WAVE 0.05    // [toggle] 0.02 gentle ~ 0.4 violent
-#define NL_LANTERN_WAVE 0.16   // [toggle] 0.05 subtle ~ 0.4 large swing
-#define NL_WAVE_SPEED 2.8      // 0.5 slow wave ~ 5.0 very fast wave
+#define NL_PLANTS_WAVE 0.03    // [toggle] 0.02 gentle ~ 0.4 violent
+#define NL_LANTERN_WAVE 0.10   // [toggle] 0.05 subtle ~ 0.4 large swing
+#define NL_WAVE_SPEED 1.5      // 0.5 slow wave ~ 5.0 very fast wave
 //#define NL_EXTRA_PLANTS_WAVE // [toggle] !dont use! wave using texture coords (1.21.0 vanilla 2048x1024)
-#define NL_WAVE_RANGE 13.0     // 6.0 upto 6 blocks ~ 32.0 upto 32 blocks away (slower)
+#define NL_WAVE_RANGE 6.0     // 6.0 upto 6 blocks ~ 32.0 upto 32 blocks away (slower)
 
 /* Water */
 #define NL_WATER_TRANSPARENCY 0.6 // 0.0 transparent ~ 1.0 normal
 #define NL_WATER_BUMP 0.1        // 0.001 plain ~ 0.2 bumpy water
-#define NL_WATER_WAVE_SPEED  0.8  // 0.2 calm ~ 2.0 turbulent
+#define NL_WATER_WAVE_SPEED  0.3  // 0.2 calm ~ 2.0 turbulent
 #define NL_WATER_TEX_OPACITY 0.3  // 0.0 plain water ~ 1.0 vanilla water texture
-#define NL_WATER_WAVE             // [toggle] wave effect
+//#define NL_WATER_WAVE             // [toggle] wave effect
 //#define NL_WATER_REFL_MASK      // [toggle] fake water reflection mask
 #define NL_WATER_TINT vec3(0.2,0.95,1.2)
 
 /* Underwater */
-#define NL_UNDERWATER_BRIGHTNESS 0.8         // 0.0 dark ~ 3.0 bright
-#define NL_CAUSTIC_INTENSITY 1.9             // 0.5 weak ~ 5.0 bright
+#define NL_UNDERWATER_BRIGHTNESS 1.1         // 0.0 dark ~ 3.0 bright
+#define NL_CAUSTIC_INTENSITY 1.0             // 0.5 weak ~ 5.0 bright
 #define NL_UNDERWATER_WAVE 0.1               // [toggle] 0.02 subtle ~ 0.6 trippy
 #define NL_UNDERWATER_STREAKS 1.0            // [toggle] 0.8 subtle - 2.0 bright streaks from top
 #define NL_UNDERWATER_TINT vec3(0.9,1.0,0.9) // fog tint color when underwater
@@ -202,14 +202,14 @@
 #define NL_GALAXY_DAY_VISIBILITY 0.0    // 0.0 invisible - 1.0 visible
 
 /* Chunk loading slide in animation */
-#define NL_CHUNK_LOAD_ANIM 600.0 // [toggle] -600.0 fall from top ~ 600.0 rise from bottom
+//#define NL_CHUNK_LOAD_ANIM 600.0 // [toggle] -600.0 fall from top ~ 600.0 rise from bottom
 
 /* Sun/Moon */
 #define NL_SUN_GLOW 0.6              // 0.0 no glow ~ 2.0 strong glow around the sun
-#define NL_SUN_GLOW_BLOCKS 1.0       // [toggle] 0.0 none ~ 3.0 strong sun glow on blocks when facing the sun
-#define NL_SUN_GLOW_ENTITIES 1.0     // [toggle] 0.0 none ~ 3.0 strong sun glow on entities and held items
-#define NL_SUN_GLOW_WATER 0.8        // [toggle] 0.0 none ~ 3.0 extra sun glow in water and wet ground reflections
-#define NL_SUN_GLOW_TERRAIN 1.3      // 0.0 no glow on distant terrain ~ 3.0 strong glow
+#define NL_SUN_GLOW_BLOCKS 2.0       // [toggle] 0.0 none ~ 3.0 strong sun glow on blocks when facing the sun
+#define NL_SUN_GLOW_ENTITIES 2.0     // [toggle] 0.0 none ~ 3.0 strong sun glow on entities and held items
+#define NL_SUN_GLOW_WATER 1.3        // [toggle] 0.0 none ~ 3.0 extra sun glow in water and wet ground reflections
+#define NL_SUN_GLOW_TERRAIN 1.9      // 0.0 no glow on distant terrain ~ 3.0 strong glow
 #define NL_SUN_GLOW_COL vec3(2.6,3.0,3.1)
 #define NL_SUN_GLOW_DAWN_COL vec3(3.4,2.5,1.5)
 #define NL_MOON_GLOW_COL vec3(0.4,0.55,1.0)
@@ -226,7 +226,7 @@
 //#define NL_GODRAY 0.3 // [toggle] 0.1 subtle ~ 0.8 strong
 
 /* Sky reflection */
-#define NL_GROUND_REFL 0.5       // [toggle] 0.2 slightly reflective ~ 1.0 fully reflect sky
+#define NL_GROUND_REFL 0.3       // [toggle] 0.2 slightly reflective ~ 1.0 fully reflect sky
 #define NL_GROUND_RAIN_WETNESS 1.0 // 0.0 no wetness ~ 1.0 fully wet blocks when raining
 #define NL_GROUND_RAIN_PUDDLES 0.7 // 0.0 no puddles ~ 1.0 puddles
 
@@ -247,7 +247,7 @@
 /* Vibrant Visuals cloud settings (cloud type 5) */
 #define NL_CLOUD5_SCALE 6.0          // 2.0 huge cells ~ 20.0 tiny cells
 #define NL_CLOUD5_SPEED 0.05         // 0.0 static ~ 0.5 fast moving
-#define NL_CLOUD5_LAYERS 3           // 1 fastest ~ 5 smoothest edges (slower)
+#define NL_CLOUD5_LAYERS 2           // 1 fastest ~ 5 smoothest edges (slower)
 #define NL_CLOUD5_THRESHOLD 0.78     // 0.6 overcast ~ 0.9 few clouds
 #define NL_CLOUD5_OPACITY 0.75       // 0.2 ghostly ~ 1.0 solid
 #define NL_CLOUD5_PARALLAX 0.02      // 0.0 fixed to the sky ~ 0.1 moves when you walk
@@ -292,7 +292,9 @@
 #endif
 
 #ifdef VOLUMETRIC_FOG
-#define NL_ENTITY_EDGE_HIGHLIGHT 0.80  
+#define NL_ENTITY_EDGE_HIGHLIGHT 0.80 
+#undef NL_CLOUD5_LAYERS
+#define NL_CLOUD5_LAYERS 5
 
   /* Volumetric height fog (only in the VOLUMETRIC_FOG subpack) */
   #define NL_VFOG_DENSITY 0.0035 // 0.001 thin ~ 0.03 thick
@@ -306,6 +308,7 @@
 
 #ifdef NO_FOG
   #undef NL_FOG
+  #undef NL_VOLUMETRIC_FOG
 #endif
 
 #ifdef NO_WAVE
